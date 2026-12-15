@@ -62,10 +62,13 @@ class OrbitalDatePicker {
   }
 
   setCurrentDate() {
+    // Read the clock once, so the year and the day agree even at midnight.
     const today = new Date();
-    const dayOfYear = this.getDayOfYear(today);
-    const days = this.daysInYear(today.getFullYear());
-    this.currentAngle = (dayOfYear / days) * 360;
+    this.baseYear = today.getFullYear();
+    this.currentAngle = this.angleForDayOfYear(
+      this.getDayOfYear(today),
+      this.daysInYear(this.baseYear)
+    );
     this.previousAngle = this.currentAngle;
     this.totalRotations = 0;
     this.updateEarthPosition();
@@ -79,11 +82,29 @@ class OrbitalDatePicker {
     return this.isLeapYear(year) ? 366 : 365;
   }
 
+  // Day N of the year (1-based) owns the slice of the orbit from (N - 1) / days
+  // to N / days of a full turn. These two methods convert between a day and an
+  // angle, so they must stay in step.
+  angleForDayOfYear(dayOfYear, days) {
+    // Aim for the middle of the day's slice, so rounding can't tip the date
+    // into the day before or after.
+    return ((dayOfYear - 0.5) / days) * 360;
+  }
+
+  dayOfYearForAngle(angle, days) {
+    return Math.min(days, Math.floor((angle / 360) * days) + 1);
+  }
+
+  // Local calendar day of the year, 1-based (January 1 is day 1). Counting
+  // calendar days in UTC keeps a daylight saving change from shifting it.
   getDayOfYear(date) {
-    const start = new Date(date.getFullYear(), 0, 0);
-    const diff = date - start;
+    const year = date.getFullYear();
     const oneDay = 1000 * 60 * 60 * 24;
-    return Math.floor(diff / oneDay);
+    return (
+      (Date.UTC(year, date.getMonth(), date.getDate()) - Date.UTC(year, 0, 1)) /
+        oneDay +
+      1
+    );
   }
 
   setupEventListeners() {
@@ -222,10 +243,7 @@ class OrbitalDatePicker {
     // This means Earth moves faster when closer to sun (perihelion)
     const meanAnomaly = this.currentAngle;
     const days = this.daysInYear(currentYear);
-    const dayOfYear = Math.min(
-      days,
-      Math.floor((meanAnomaly / 360) * days) + 1
-    );
+    const dayOfYear = this.dayOfYearForAngle(meanAnomaly, days);
     this.selectedDate = this.getDateFromDayOfYear(dayOfYear, currentYear);
 
     // Update date display
