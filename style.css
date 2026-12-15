@@ -34,6 +34,11 @@ font {
   letter-spacing: 1px;
 }
 
+/* Visitor count under the footer (shown by script.js once it loads) */
+.visit-count {
+  text-transform: uppercase;
+}
+
 /* Simple HR styling */
 hr {
   border: none;
