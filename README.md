@@ -1,17 +1,31 @@
 # The Most Astronomically Absurd Date Picker Ever Created
 
-A date picker where you select your birth date by dragging Earth around the Sun in an elliptical orbit. Each complete orbit represents one year.
+[Try the date picker](https://dob-selector.apoorvdarshan.com) · Start at today and drag Earth around the Sun until you reach your birthday. Each lap takes you one year. Press **submit** to see your age.
 
-**🌍 [Live Preview](https://dob-selector.apoorvdarshan.com)**
+![The retro date picker with Earth on an elliptical orbit around the Sun and the selected date below](screenshot.png)
 
-![Screenshot](screenshot.png)
+## How to find your birthday
 
-## Features
+If you have a few decades to cover, hold **↓** to get to your birth year. Then drag Earth slowly to land on the exact day.
 
-- Elliptical orbital mechanics following Kepler's Laws
-- Drag Earth to change years (clockwise = forward, counterclockwise = backward)
-- Mobile-friendly with touch controls
-- Vintage computer terminal aesthetic
+| Control | Back in time | Forward in time |
+| --- | --- | --- |
+| Drag Earth with a mouse or finger | Counterclockwise | Clockwise |
+| Move 2° (about two days) | ← | → |
+| Jump one year | ↓ | ↑ |
+
+**New Year’s Day is at three o’clock.** Cross the rightmost point clockwise and December 31 becomes January 1. The picker divides the orbit into 365 equal angles, or 366 in a leap year. That extra slice means a year jump can shift the displayed date by a day.
+
+## Run locally
+
+Clone the repository and open [index.html](index.html) in a browser. The picker uses plain HTML, CSS, and JavaScript. No build step is required.
+
+```sh
+git clone https://github.com/apoorvdarshan/dob-selector.git
+cd dob-selector
+```
+
+[MIT License](LICENSE) · © 2025 Apoorv Darshan
 
 ---
 
