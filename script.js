@@ -385,7 +385,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Runs only on the deployed site and counts this browser at most once a day
 // (UTC); if the count can't be loaded, nothing is shown.
 const VISITS_URL = "https://visits.apoorvdarshan.com/v1/dob-selector";
-const VISIT_DAY_KEY = "visit-day";
+const VISIT_DAY_KEY = "dob-selector:visit-day";
 
 function loadVisits(onCount) {
   if (
