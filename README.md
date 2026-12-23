@@ -2,7 +2,7 @@
 
 A date picker where you select your birth date by dragging Earth around the Sun in an elliptical orbit. Each complete orbit represents one year.
 
-**🌍 [Live Preview](https://apoorvdarshan.github.io/dob-selector/)**
+**🌍 [Live Preview](https://dob-selector.apoorvdarshan.com/)**
 
 ![Screenshot](screenshot.png)
 
