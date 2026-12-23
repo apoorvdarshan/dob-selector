@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dob-selector.apoorvdarshan.com/sitemap.xml
